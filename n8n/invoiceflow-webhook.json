@@ -1,0 +1,53 @@
+{
+  "name": "InvoiceFlow | Recepcion local de factura",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "invoiceflow",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "id": "6fc470bb-c4ca-4ce8-8248-a598e00e07a1",
+      "name": "Recibir documento",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "0dc468bf-d21e-4b4f-8e50-db9f6396b0fb"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8080/api/invoices",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.body) }}",
+        "options": {"timeout": 65000}
+      },
+      "id": "5f224872-93a8-4985-ae47-baec333b0ee1",
+      "name": "Extraer y validar",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [260, 0]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json }}",
+        "options": {}
+      },
+      "id": "3a12c2e8-1aec-4cbb-b2a4-aefc1a9ce814",
+      "name": "Devolver resultado",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [520, 0]
+    }
+  ],
+  "connections": {
+    "Recibir documento": {"main": [[{"node":"Extraer y validar","type":"main","index":0}]]},
+    "Extraer y validar": {"main": [[{"node":"Devolver resultado","type":"main","index":0}]]}
+  },
+  "active": false,
+  "settings": {"executionOrder":"v1"}
+}
