@@ -1,6 +1,12 @@
 # Invoice Automation · InvoiceFlow
 
-**Demostración de automatización documental local.** Una factura PDF pasa de un archivo no estructurado a un registro persistente y trazable. El sistema extrae texto, utiliza reconocimiento óptico de caracteres si la factura es escaneada, aplica reglas de validación y evita registrar facturas duplicadas.
+**Automatización documental local.** Una factura PDF pasa de un archivo no estructurado a un registro persistente y trazable. El sistema extrae texto, utiliza reconocimiento óptico de caracteres si la factura es escaneada, aplica reglas de validación y evita registrar facturas duplicadas.
+
+## Interfaz
+
+![Panel de procesamiento de facturas](docs/dashboard.jpg)
+
+[Vista móvil](docs/mobile.jpg) · Facturas de muestra.
 
 ## Qué hace
 
@@ -112,12 +118,6 @@ docker stop invoiceflow-demo-n8n
 ```
 
 La creación/importación anterior se hace una sola vez; para una sesión posterior usa `docker start invoiceflow-demo-n8n` y `docker stop invoiceflow-demo-n8n` al terminar. Utiliza solo la instancia local. No compartas ni publiques el volumen de n8n ni el de facturas.
-
-## Captura real
-
-![Interfaz local tras procesar las cuatro muestras](docs/dashboard.jpg)
-
-[Captura móvil](docs/mobile.jpg).
 
 ## Pruebas
 
